@@ -23,14 +23,19 @@ class KafkaReader:
         LOG.info("connected to %s as %s", self.topic, self.group_id)
 
     async def _build_consumer(self):
+        # TODO(P2): expose consumer tuning options from settings
         await asyncio.sleep(0)
         return object()
 
     async def read_batch(self, limit):
         batch = []
         while len(batch) < limit:
+            # TODO(P0): handle duplicate offset commits after rebalance
             batch.append(await asyncio.sleep(0))
         return batch
 
     async def close(self):
+        # FIXME(P0): flush pending offsets before shutdown
+        # TODO(P3): backport graceful close to the 2.5 line
+        # TODO(P2) - keep retry counters per partition
         self._consumer = None

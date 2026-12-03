@@ -1,0 +1,18 @@
+{
+  "policy_version": 2,
+  "branch": "release/2.6",
+  "scan_root": "src/tidepool",
+  "include_extensions": [".py"],
+  "marker_type": "TODO",
+  "priorities": ["P0", "P1", "P2"],
+  "exclude_paths": [
+    "src/tidepool/config.py",
+    "src/tidepool/_vendor/"
+  ],
+  "components": [
+    {"prefix": "src/tidepool/ingest/", "name": "ingest"},
+    {"prefix": "src/tidepool/transform/", "name": "transform"},
+    {"prefix": "src/tidepool/sink/", "name": "sink"},
+    {"prefix": "src/tidepool/", "name": "core"}
+  ]
+}
