@@ -1,0 +1,25 @@
+component,file,line,priority,summary
+core,src/tidepool/__init__.py,7,P1,expose the public API through a lazy loader
+core,src/tidepool/cli.py,9,P2,add a --dry-run switch for local validation
+core,src/tidepool/cli.py,17,P1,load pipeline definitions from the config file
+core,src/tidepool/cli.py,19,P0,return a structured error instead of a traceback
+core,src/tidepool/legacy/compat.py,8,P2,drop this adapter after 3.0 ships
+core,src/tidepool/legacy/compat.py,12,P1,make flush wait for in-flight acknowledgements
+ingest,src/tidepool/ingest/http_collector.py,12,P1,validate that the endpoint uses TLS
+ingest,src/tidepool/ingest/http_collector.py,17,P2,add retry budget and circuit breaker
+ingest,src/tidepool/ingest/http_collector.py,22,P0,reject records missing the event_id field
+ingest,src/tidepool/ingest/kafka_reader.py,21,P1,replace polling sleep loop with async backoff
+ingest,src/tidepool/ingest/kafka_reader.py,26,P2,expose consumer tuning options from settings
+ingest,src/tidepool/ingest/kafka_reader.py,33,P0,handle duplicate offset commits after rebalance
+sink,src/tidepool/sink/parquet_writer.py,12,P1,enforce a deterministic file-name scheme
+sink,src/tidepool/sink/parquet_writer.py,17,P0,roll back partially written files on failure
+sink,src/tidepool/sink/parquet_writer.py,22,P2,document retention defaults for stale partitions
+sink,src/tidepool/sink/s3_uploader.py,15,P0,verify checksums before publishing an object
+sink,src/tidepool/sink/s3_uploader.py,20,P2,remove incomplete multipart uploads
+transform,src/tidepool/transform/schema_mapper.py,10,P1,document the alias precedence order
+transform,src/tidepool/transform/schema_mapper.py,18,P0,fail closed when a required field is missing
+transform,src/tidepool/transform/schema_mapper.py,21,P2,support nested struct schemas
+transform,src/tidepool/transform/window_aggregator.py,10,P2,support calendar-aligned windows
+transform,src/tidepool/transform/window_aggregator.py,15,P1,guard against out-of-order timestamps
+transform,src/tidepool/transform/window_aggregator.py,20,P0,emit partial windows instead of dropping them
+transform,src/tidepool/transform/window_aggregator.py,26,P2,validate that window sizes match before merging

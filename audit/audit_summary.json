@@ -1,0 +1,15 @@
+{
+  "branch": "release/2.6",
+  "total": 24,
+  "by_priority": {
+    "P0": 7,
+    "P1": 8,
+    "P2": 9
+  },
+  "by_component": {
+    "ingest": 6,
+    "transform": 7,
+    "sink": 5,
+    "core": 6
+  }
+}
